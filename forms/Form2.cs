@@ -7,8 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BibliotecaOperaciones;
 
-namespace forms
+namespace MiProyectoForms
 {
     public partial class Form2 : Form
     {
@@ -67,9 +68,9 @@ namespace forms
                     return;
                 }
 
-                double numero1 = double.Parse(txtNumero1.Text);
-                double numero2 = double.Parse(txtNumero2.Text);
-                double resultado = 0;
+                int numero1 = int.Parse(txtNumero1.Text);
+                int numero2 = int.Parse(txtNumero2.Text);
+                int resultado = 0;
                 bool operacionValida = true;
 
                 string operacion = cmbOperacion.SelectedItem.ToString();
@@ -77,23 +78,25 @@ namespace forms
                 switch (operacion)
                 {
                     case "Suma":
-                        resultado = numero1 + numero2;
+                        var suma = new Suma();
+                        resultado = suma.Sumar(numero1, numero2);
                         break;
+
                     case "Resta":
-                        resultado = numero1 - numero2;
+                        var resta = new Resta();
+                        resultado = resta.Restar(numero1, numero2);
                         break;
+
                     case "Multiplicación":
-                        resultado = numero1 * numero2;
+                        var mult = new Multiplicacion();
+                        resultado = mult.Multiplicar(numero1, numero2);
                         break;
+
                     case "División":
-                        if (numero2 != 0)
-                            resultado = numero1 / numero2;
-                        else
-                        {
-                            MessageBox.Show("No se puede dividir entre 0");
-                            operacionValida = false;
-                        }
+                        var div = new Division();
+                        resultado = div.Dividir(numero1, numero2);
                         break;
+
                     default:
                         MessageBox.Show("Seleccione una operación válida");
                         operacionValida = false;
@@ -111,6 +114,7 @@ namespace forms
                 lblResultado.Text = "Resultado: ";
             }
         }
+
 
         private void lblResultado_Click(object sender, EventArgs e)
         {

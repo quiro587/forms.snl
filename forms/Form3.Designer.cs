@@ -1,4 +1,4 @@
-﻿namespace forms
+﻿namespace MiProyectoForms
 {
     partial class Form3
     {

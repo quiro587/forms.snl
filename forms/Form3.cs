@@ -7,8 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BibliotecaOperaciones;
 
-namespace forms
+namespace MiProyectoForms
 {
     public partial class Form3 : Form
     {

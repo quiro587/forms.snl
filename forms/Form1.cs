@@ -7,9 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using BibliotecaOperaciones;
 
-namespace forms
-{
+namespace MiProyectoForms {
     public partial class Form1 : Form
     {
         public Form1()
@@ -41,7 +41,13 @@ namespace forms
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            lblEdad.Text = "";
+            
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Form5 ventanaclima = new Form5(); // <-- CAMBIO AQUÍ
+            ventanaclima.Show();
         }
     }
 }
